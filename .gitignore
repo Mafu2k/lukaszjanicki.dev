@@ -29,3 +29,8 @@ out
 next-env.d.ts
 *.tsbuildinfo
 .vercel
+
+# Testy
+/test-results
+/playwright-report
+/blob-report

@@ -1,54 +1,92 @@
 # lukaszjanicki.dev
 
-Moje portfolio: [lukaszjanicki.dev](https://lukaszjanicki.dev). Jestem testerem automatyzującym,
-więc strona otwiera się przebiegiem testów. Każda linia na górze to asercja, która przechodzi na
-zielono, a pod nimi wypełnia się pasek jak w runnerze JUnita. Ten sam pasek zostaje potem u góry
-ekranu i pokazuje, ile strony zostało do przewinięcia.
+Kod mojej strony z portfolio: [lukaszjanicki.dev](https://lukaszjanicki.dev), wersja angielska
+pod [/en](https://lukaszjanicki.dev/en).
 
-Czasy przy testach nie są zmyślone. Strona mierzy, ile naprawdę trwała każda linia animacji.
+Pracuję przy automatyzacji testów i CI/CD, więc strona sprawdza samą siebie. Przy każdym wejściu
+przeglądarka odwiedzającego uruchamia prawie trzydzieści asercji w czterech etapach (build, test,
+scan, deploy): czy jest jeden nagłówek `h1`, czy obrazy mają opisy, czy odpowiedź ma CSP i HSTS,
+ile trwało LCP, ile waży strona i JavaScript. Wynik widać w hero, przy projekcie strony i w pełnym
+logu niżej. Nic nie jest wpisane na sztywno: jeśli któryś warunek przestanie być spełniony,
+strona pokaże czerwony etap.
 
 ## Uruchomienie
 
+Wymagany Node.js 22 lub nowszy.
+
 ```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # wersja produkcyjna
-npm run lint
-npm run typecheck
+npm ci
+npm run dev
 ```
 
-## Jak to jest zbudowane
+Strona działa wtedy pod `http://localhost:3000`. Pozostałe skrypty:
 
-Next.js 16 (App Router), React 19 i TypeScript, bez frameworka CSS i bez biblioteki do animacji.
-Fonty (Bricolage Grotesque i JetBrains Mono) ładuje `next/font`, więc są serwowane z tej samej
-domeny i z preloadem.
+| Skrypt | Co robi |
+| --- | --- |
+| `npm run build` | build produkcyjny, wszystkie strony generowane statycznie |
+| `npm run lint` | ESLint z konfiguracją Next.js |
+| `npm run typecheck` | TypeScript bez emisji plików |
+| `npm test` | testy jednostkowe funkcji oceniających (`node:test`) |
+| `npm run test:e2e` | Playwright na buildzie produkcyjnym, desktop i telefon |
+| `npm run check` | wszystko powyżej po kolei |
 
-- `data/profile.ts` zawiera wszystkie treści: linie hero, opis, doświadczenie i projekty.
-  Żeby coś zmienić na stronie, zwykle wystarczy ten plik.
-- `app/page.tsx` to cała strona jako komponent serwerowy. Trafia do statycznego HTML-a przy
-  buildzie, a statyczne sekcje nie dokładają ani bajtu JavaScriptu.
-- `components/` to cztery małe komponenty klienckie, jedyne, które potrzebują JS: przebieg
-  testów w hero (`TestRunHero`), górny pasek z postępem przewijania (`TopBar`), filtr projektów
-  (`OtherProjects`) i kopiowanie maila (`CopyEmail`).
+Testy e2e uruchamiają `next start`, więc przed nimi trzeba zrobić `npm run build`. Własną
+przeglądarkę można wskazać zmienną `PW_CHROMIUM`.
 
-### SEO
+## Co sprawdzają testy
 
-Strona jest w całości generowana statycznie (`○ Static` w wyniku `next build`), więc Google,
-LinkedIn i każdy podgląd linku dostają pełną treść bez uruchamiania JavaScriptu.
+- **Jednostkowe** (`tests/unit`): czyste funkcje z `lib/selftest.ts`, które oceniają zebrane
+  dane, na przykład próg LCP, długość tytułu albo siłę nagłówka HSTS.
+- **End-to-end** (`tests/e2e`): obie wersje językowe renderują się z poprawnym `lang`
+  i `hreflang`, testy w przeglądarce kończą się na zielono, konsola jest pusta, axe nie
+  zgłasza poważnych problemów z dostępnością, filtr projektów i menu mobilne działają, zły adres
+  zwraca 404, a odpowiedź ma nagłówki bezpieczeństwa.
 
-Metadane są w `app/layout.tsx`: tytuł, opis, adres kanoniczny, Open Graph, Twitter i dane
-strukturalne schema.org (`ProfilePage` z `Person`). `app/robots.ts`, `app/sitemap.ts`
-i `app/manifest.ts` generują odpowiednie pliki. Obrazek do podglądu linku to `public/og.png`.
+## CI
 
-### Dostępność
+GitHub Actions (`.github/workflows/ci.yml`) przy każdym pushu i pull requeście:
 
-Strona działa z klawiatury, ma link „Przejdź do treści” i widoczny fokus. Gdy system ma
-włączone ograniczenie animacji, hero od razu pokazuje wynik zamiast odtwarzać przebieg.
+1. lint, typecheck, testy jednostkowe, build i testy e2e z axe,
+2. `npm audit` z progiem `high`,
+3. skan Semgrep z regułami dla JavaScriptu, TypeScriptu, Reacta i wycieków sekretów.
+
+Dependabot raz w miesiącu proponuje aktualizacje zależności i akcji.
+
+## Struktura
+
+```
+app/(pl), app/(en)     dwie wersje językowe, każda z własnym layoutem i <html lang>
+components/            sekcje strony; komponenty klienckie mają 'use client'
+components/selftest/   testy w przeglądarce: provider, pasek w hero, log, wynik przy projekcie
+data/content.ts        wszystkie teksty po polsku i po angielsku
+data/projects.ts       projekty, ich etapy pipeline’u i linki
+data/media.ts          zrzuty ekranu i fragmenty kodu przy projektach
+lib/selftest.ts        asercje: zbieranie danych z DOM-u i Performance API oraz ich ocena
+lib/seo.ts             metadane, Open Graph i dane strukturalne schema.org
+```
+
+Zrzuty ekranu w `assets/work` pochodzą z uruchomionych projektów, a odpowiedzi API przy SZA
+Helpdesk zostały nagrane z działającej aplikacji.
+
+## Wygląd
+
+Archivo w zmiennej szerokości, a do kodu i logów IBM Plex Mono. Nazwisko w hero rozkłada się
+z wąskiego i cienkiego w szerokie i grube. Kolory to niebieski i złoty. Animacje przy przewijaniu korzystają
+z `animation-timeline` w CSS, bez biblioteki JavaScript. Przy włączonym w systemie ograniczeniu
+ruchu strona od razu pokazuje stan końcowy.
+
+## SEO i bezpieczeństwo
+
+- Strony są statyczne, więc wyszukiwarki i podglądy linków dostają pełną treść bez JavaScriptu.
+- Każda wersja językowa ma własny tytuł, opis, adres kanoniczny, `hreflang`, obrazek Open Graph
+  oraz dane `ProfilePage` i `Person`. `app/sitemap.ts` i `app/robots.ts` generują mapę strony
+  i plik robots.
+- `next.config.ts` ustawia Content-Security-Policy, HSTS, `X-Frame-Options`, `Referrer-Policy`
+  i `Permissions-Policy` oraz wyłącza nagłówek `X-Powered-By`.
 
 ## Deploy
 
-Strona stoi na Vercelu. Każdy push na `main` to nowa wersja produkcyjna, a każda inna gałąź
-dostaje własny podgląd pod osobnym adresem.
+Vercel. Push na `main` daje nową wersję produkcyjną, każda inna gałąź dostaje własny podgląd.
 
 ## Licencja
 
