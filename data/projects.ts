@@ -1,8 +1,9 @@
-import type { L10n, StageId } from './site'
+import type { L10n, Locale, StageId } from './site'
 
 export interface Project {
   slug: string
-  title: string
+  /** Nazwa własna albo opis, który trzeba przetłumaczyć. */
+  title: string | L10n
   featured?: boolean
   /** Główny język, po nim działa filtr. */
   lang: string
@@ -20,6 +21,28 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'bramka-platnosci',
+    title: { pl: 'Bramka płatności', en: 'Payment gateway' },
+    featured: true,
+    lang: 'Java',
+    tech: ['Java', 'Spring Boot', 'Spring Security', 'JWT', 'REST API', 'jPOS', 'ISO 8583', 'SQL', 'Oracle', 'JUnit', 'Docker', 'Prometheus', 'Grafana'],
+    link: 'https://github.com/Mafu2k/rozproszona-bramka-platnosci',
+    team: true,
+    summary: {
+      pl: 'Autoryzacja płatności kartowych w rozproszonej bazie danych: każda sieć kartowa ma osobny węzeł Oracle.',
+      en: 'Card payment authorisation on a distributed database: each card network has its own Oracle node.',
+    },
+    desc: {
+      pl: 'Bramka rozpoznaje sieć po numerze BIN i autoryzuje płatność w węźle tej sieci, przez REST API albo komunikatem ISO 8583 w jPOS. Dane wspólne replikują się między węzłami, a blokada klienta we wszystkich sieciach przechodzi w transakcji rozproszonej (2PC). Baza przechowuje tylko token HMAC i maskę numeru karty. Testy integracyjne zatrzymują węzły i sprawdzają, że pozostałe sieci dalej autoryzują płatności.',
+      en: 'The gateway recognises the card network by its BIN and authorises the payment on that network’s node, over a REST API or as an ISO 8583 message in jPOS. Shared data is replicated between nodes, and blocking a customer across all networks runs as a distributed transaction (2PC). The database stores only an HMAC token and a masked card number. Integration tests stop nodes and check that the other networks keep authorising payments.',
+    },
+    stages: {
+      build: { pl: 'Maven, obraz Dockera', en: 'Maven, Docker image' },
+      test: { pl: '139 jednostkowych, 26 integracyjnych', en: '139 unit, 26 integration' },
+      deploy: { pl: 'Docker Compose, Prometheus i Grafana', en: 'Docker Compose, Prometheus and Grafana' },
+    },
+  },
   {
     slug: 'lukaszjanicki-dev',
     title: 'lukaszjanicki.dev',
@@ -285,3 +308,7 @@ export const projects: Project[] = [
     },
   },
 ]
+
+export function titleOf(p: Project, locale: Locale): string {
+  return typeof p.title === 'string' ? p.title : p.title[locale]
+}

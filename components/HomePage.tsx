@@ -1,6 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import { content } from "@/data/content";
-import { projects } from "@/data/projects";
+import { projects, titleOf } from "@/data/projects";
 import { paths, sectionIds, site, stageIds, type Locale } from "@/data/site";
 import { build, buildDate } from "@/lib/build";
 import { fill } from "@/lib/format";
@@ -36,7 +36,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
     const fromProjects = projects
       .filter((p) => p.tech.some((t) => t.toLowerCase() === key))
       .map((p) =>
-        p.slug === "lukaszjanicki-dev" ? c.projects.thisSite : p.title,
+        p.slug === "lukaszjanicki-dev" ? c.projects.thisSite : titleOf(p, locale),
       );
     return [...new Set([...fromWork, ...fromProjects])];
   };
@@ -210,9 +210,10 @@ export default function HomePage({ locale }: { locale: Locale }) {
                           <p className="feat-lang">
                             <LangDot lang={p.lang} />
                             {p.lang}
+                            {p.team ? `, ${c.projects.team}` : null}
                           </p>
                           <h3 id={`p-${p.slug}`} className="feat-title">
-                            {p.title}
+                            {titleOf(p, locale)}
                           </h3>
                           <p className="feat-summary">{p.summary[locale]}</p>
                           {p.desc ? (
@@ -262,7 +263,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
                               rel="noopener"
                             >
                               {c.projects.code}
-                              <span className="sr-only"> {p.title}</span>
+                              <span className="sr-only"> {titleOf(p, locale)}</span>
                             </a>
                             {p.live ? (
                               <a
@@ -272,7 +273,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
                                 rel="noopener"
                               >
                                 {c.projects.live}
-                                <span className="sr-only"> {p.title}</span>
+                                <span className="sr-only"> {titleOf(p, locale)}</span>
                               </a>
                             ) : null}
                           </p>
@@ -290,7 +291,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
                 <OtherProjects
                   projects={rest.map((p) => ({
                     slug: p.slug,
-                    title: p.title,
+                    title: titleOf(p, locale),
                     lang: p.lang,
                     summary: p.summary[locale],
                     link: p.link,

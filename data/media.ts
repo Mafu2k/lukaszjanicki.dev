@@ -17,7 +17,7 @@ export interface Shot {
 export interface CodeFile {
   name: string
   /** Prosty podział na tokeny do kolorowania. */
-  syntax: 'kotlin' | 'rules' | 'http'
+  syntax: 'kotlin' | 'rules' | 'http' | 'sql' | 'java'
   code: string
 }
 
@@ -29,6 +29,41 @@ export type Media =
 
 export const media: Record<string, Media> = {
   'lukaszjanicki-dev': { kind: 'live' },
+  'bramka-platnosci': {
+    kind: 'code',
+    files: [
+      {
+        name: 'V1__polaczenie_z_wezlami_sieci.sql',
+        syntax: 'sql',
+        code: `CREATE OR REPLACE SYNONYM karta_mc FOR bramka.karta@mc;
+
+UPDATE karta SET status = 'ZABLOKOWANA'
+ WHERE id_klienta = p_id_klienta AND status = 'AKTYWNA';
+o_visa := SQL%ROWCOUNT;
+
+BEGIN
+  UPDATE karta_mc SET status = 'ZABLOKOWANA'
+   WHERE id_klienta = p_id_klienta AND status = 'AKTYWNA';
+  o_mc := SQL%ROWCOUNT;
+EXCEPTION
+  WHEN OTHERS THEN
+    zglos_niedostepnosc(SQLCODE, 'MC');
+    RAISE;
+END;`,
+      },
+      {
+        name: 'ObciazenieIT.java',
+        syntax: 'java',
+        code: `assertThat(zatwierdzoneWaska).isEqualTo(50);
+assertThat(odrzuconeWaska).isEqualTo(10);
+assertThat(Dane.dostepneSrodki(waska)).isZero();`,
+      },
+    ],
+    caption: {
+      pl: 'Blokada klienta zmienia karty na węźle Visa, a przez database linki także na węzłach MasterCard i AmEx, w jednej transakcji 2PC. Niżej asercje testu 100 równoległych płatności, z których 60 idzie z karty z limitem na 50.',
+      en: 'Blocking a customer changes cards on the Visa node and, over database links, on the MasterCard and AmEx nodes in one 2PC transaction. Below: assertions from a test of 100 parallel payments, 60 of them from a card whose limit covers 50.',
+    },
+  },
   lingua: {
     kind: 'phones',
     shots: [

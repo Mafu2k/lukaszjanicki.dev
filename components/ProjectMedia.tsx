@@ -10,6 +10,8 @@ const patterns: Record<CodeFile['syntax'], RegExp> = {
   http: /(?<k>^(?:GET|POST|PUT|PATCH|DELETE)\b)|(?<st>^HTTP\/1\.1 \d{3})|(?<p>"[^"]*"(?=\s*:))|(?<s>"[^"]*")|(?<n>\b\d+\b)|(?<ok>BUILD SUCCESS|Failures: 0|Errors: 0)/gm,
   kotlin: /(?<a>@\w+)|(?<k>\b(?:fun|val|var|return)\b)|(?<f>`[^`]*`)|(?<s>"[^"]*")|(?<n>\b\d+\b)/g,
   rules: /(?<k>\b(?:match|allow|if|read|update|create|delete)\b)|(?<p>\b(?:request|resource)\b)|(?<o>&&|==)|(?<s>\{[a-zA-Z]+\})/g,
+  sql: /(?<s>'[^']*')|(?<a>@\w+)|(?<k>\b(?:CREATE|OR|REPLACE|SYNONYM|FOR|UPDATE|SET|WHERE|AND|BEGIN|EXCEPTION|WHEN|OTHERS|THEN|RAISE|END)\b)|(?<n>\b\d+\b)/g,
+  java: /(?<a>@\w+)|(?<k>\b(?:new|return|for|long|void|int)\b)|(?<s>"[^"]*")|(?<f>\bassertThat\b)|(?<n>\b\d+\b)/g,
 }
 
 function highlight(code: string, syntax: CodeFile['syntax']): ReactNode[] {
