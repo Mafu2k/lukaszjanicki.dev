@@ -14,6 +14,7 @@ import {
   formatMs,
   headerMap,
   limits,
+  probe,
   type CheckResult,
 } from '../../lib/selftest.ts'
 import { fill } from '../../lib/format.ts'
@@ -138,5 +139,25 @@ describe('formatowanie', () => {
   it('wstawia wartości w szablon i zostawia nieznane pola', () => {
     assert.equal(fill('{passed} z {total} w {ms}', { passed: 3, total: 4, ms: '1 s' }), '3 z 4 w 1 s')
     assert.equal(fill('{a} {b}', { a: 1 }), '1 {b}')
+  })
+})
+
+describe('probe', () => {
+  it('pobiera stronę z sieci, bo kopia z pamięci podręcznej Chromium traci nagłówek HSTS', async () => {
+    const original = globalThis.fetch
+    let init: RequestInit | undefined
+    globalThis.fetch = (async (_url: string | URL | Request, options?: RequestInit) => {
+      init = options
+      return new Response('<p>x</p>', {
+        headers: { 'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload' },
+      })
+    }) as typeof fetch
+    try {
+      const p = await probe('/')
+      assert.equal(init?.cache, 'no-store')
+      assert.equal(p?.headers['strict-transport-security'], 'max-age=63072000; includeSubDomains; preload')
+    } finally {
+      globalThis.fetch = original
+    }
   })
 })

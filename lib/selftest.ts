@@ -163,7 +163,9 @@ export interface Probe {
 export async function probe(url: string): Promise<Probe | null> {
   const t0 = performance.now()
   try {
-    const res = await fetch(url, { cache: 'no-cache', credentials: 'same-origin' })
+    // no-store, a nie no-cache: przy no-cache serwer odpowiada 304, a Chromium składa
+    // odpowiedź z kopii w pamięci podręcznej, w której nie zapisuje nagłówka HSTS.
+    const res = await fetch(url, { cache: 'no-store', credentials: 'same-origin' })
     const html = await res.text()
     return { headers: headerMap(res.headers.entries()), html, ms: performance.now() - t0 }
   } catch {
