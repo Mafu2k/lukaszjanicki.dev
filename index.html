@@ -2,10 +2,75 @@
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/src/kot.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Łukasz Janicki – tester automatyzujący w ING (Java, Spring Boot, JUnit, JMeter). Projekty, doświadczenie i kontakt." />
-    <title>Łukasz Janicki – Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Łukasz Janicki – Tester automatyzujący (QA Automation), Java</title>
+    <meta name="description" content="Łukasz Janicki, tester automatyzujący w ING. Testy aplikacji i API w Javie: JUnit, JMeter, CI/CD. Projekty na GitHubie, doświadczenie i kontakt." />
+    <meta name="author" content="Łukasz Janicki" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://lukaszjanicki.dev/" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <meta name="color-scheme" content="dark" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="Łukasz Janicki" />
+    <meta property="og:url" content="https://lukaszjanicki.dev/" />
+    <meta property="og:title" content="Łukasz Janicki – Tester automatyzujący w ING" />
+    <meta property="og:description" content="Testy aplikacji i API w Javie: JUnit, JMeter, CI/CD. Portfolio, projekty i kontakt." />
+    <meta property="og:image" content="https://lukaszjanicki.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Łukasz Janicki, tester automatyzujący. Zielony pasek testów: wszystkie zaliczone." />
+    <meta property="profile:first_name" content="Łukasz" />
+    <meta property="profile:last_name" content="Janicki" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Łukasz Janicki – Tester automatyzujący w ING" />
+    <meta name="twitter:description" content="Testy aplikacji i API w Javie: JUnit, JMeter, CI/CD. Portfolio, projekty i kontakt." />
+    <meta name="twitter:image" content="https://lukaszjanicki.dev/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://lukaszjanicki.dev/",
+        "inLanguage": "pl-PL",
+        "dateModified": "2026-12-18",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://lukaszjanicki.dev/#person",
+          "name": "Łukasz Janicki",
+          "alternateName": "Mafu2k",
+          "url": "https://lukaszjanicki.dev/",
+          "image": "https://lukaszjanicki.dev/og.png",
+          "jobTitle": "Tester automatyzujący (QA Automation Engineer)",
+          "worksFor": { "@type": "Organization", "name": "ING", "url": "https://www.ing.pl/" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "Akademia Śląska", "address": "Katowice" },
+          "address": { "@type": "PostalAddress", "addressLocality": "Knurów", "addressRegion": "śląskie", "addressCountry": "PL" },
+          "email": "mailto:lukijanicki11@gmail.com",
+          "knowsLanguage": ["pl", "en"],
+          "knowsAbout": ["Testy automatyczne", "QA Automation", "Java", "JUnit", "JMeter", "Testy API", "CI/CD", "Spring Boot", "Kotlin", "REST API", "SQL", "Docker"],
+          "award": "3. miejsce, Google Cloud European University Challenge 2026",
+          "sameAs": [
+            "https://github.com/Mafu2k",
+            "https://www.linkedin.com/in/%C5%82ukasz-janicki-b8647b318"
+          ]
+        }
+      }
+    </script>
+
+    <script>
+      // Hero startuje jako "testy w toku" tylko wtedy, gdy animacje są dozwolone.
+      // Gdyby skrypt aplikacji się nie załadował, po 4 s pokazujemy wynik i tak.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('run-pending')
+        setTimeout(function () { document.documentElement.classList.remove('run-pending') }, 4000)
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>

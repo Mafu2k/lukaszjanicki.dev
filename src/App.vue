@@ -1,1075 +1,829 @@
 <template>
-  <div class="site">
+  <a href="#main" class="skip-link">Przejdź do treści</a>
 
-    <nav class="nav" ref="nav">
-      <div class="nav-wrap">
-        <a href="#top" class="nav-name">łukasz janicki</a>
-        <div class="nav-links">
-          <a href="#o-mnie">o mnie</a>
-          <a href="#projekty">projekty</a>
-          <a href="#kontakt">kontakt</a>
-        </div>
-        <button class="nav-burger" aria-label="Menu" :aria-expanded="mobileOpen" @click="mobileOpen = !mobileOpen" :class="{ open: mobileOpen }">
-          <span/><span/><span/>
+  <div class="topbar" :class="{ 'topbar--solid': scrolled, 'topbar--open': menuOpen }">
+    <div class="topbar-in">
+      <a href="#top" class="brand" @click="menuOpen = false">Łukasz Janicki</a>
+
+      <nav class="nav" aria-label="Sekcje strony">
+        <button
+          type="button"
+          class="nav-toggle"
+          :aria-expanded="menuOpen"
+          aria-controls="nav-list"
+          @click="menuOpen = !menuOpen"
+        >
+          {{ menuOpen ? 'Zamknij' : 'Menu' }}
         </button>
-      </div>
-      <div class="nav-mobile" :class="{ open: mobileOpen }">
-        <a href="#o-mnie" @click="mobileOpen = false">o mnie</a>
-        <a href="#projekty" @click="mobileOpen = false">projekty</a>
-        <a href="#kontakt" @click="mobileOpen = false">kontakt</a>
-      </div>
-    </nav>
+        <ul id="nav-list" class="nav-list">
+          <li v-for="s in sections" :key="s.id">
+            <a
+              :href="`#${s.id}`"
+              :aria-current="active === s.id ? 'location' : null"
+              @click="menuOpen = false"
+            >{{ s.label }}</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <span class="progress" aria-hidden="true" :style="{ transform: `scaleX(${progress})` }" />
+  </div>
 
-    <section class="hero" id="top">
-      <div class="hero-wrap">
-        <div class="hero-left">
-          <p class="hero-kicker" ref="kicker">tester automatyzujący · java / spring boot</p>
-          <h1 class="hero-h1" ref="heroTitle">
-            <span class="h1-line" ref="line1">Łukasz</span>
-            <span class="h1-line accent-line" ref="line2">Janicki</span>
-          </h1>
-          <p class="hero-bio" ref="heroBio">
-            Student 3. roku Akademii Śląskiej i początkujący programista backendowy.
-            Tworzę aplikacje głównie w Javie (Spring) i Kotlinie. Aktywnie rozwijam się
-            w obszarze integracji rozwiązań AI w nowoczesnym oprogramowaniu.
-          </p>
-          <div class="hero-btns" ref="heroBtns">
-            <a href="#projekty" class="btn-fill">projekty</a>
-            <a href="https://github.com/Mafu2k" target="_blank" rel="noreferrer" class="btn-line">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              github
-            </a>
-          </div>
-        </div>
-        <div class="hero-right" ref="heroRight">
-          <div class="hero-card">
-            <div class="hc-row">
-              <span class="hc-label">obecnie</span>
-              <span class="hc-val">ING · QA automation</span>
-            </div>
-            <div class="hc-row">
-              <span class="hc-label">lokalizacja</span>
-              <span class="hc-val">Knurów, śląsk</span>
-            </div>
-            <div class="hc-row">
-              <span class="hc-label">uczelnia</span>
-              <span class="hc-val">Akademia Śląska</span>
-            </div>
-            <div class="hc-row">
-              <span class="hc-label">specjalizacja</span>
-              <span class="hc-val">aplikacje web&mobile</span>
-            </div>
-            <div class="hc-row">
-              <span class="hc-label">języki</span>
-              <span class="hc-val">polski, angielski B2+</span>
-            </div>
+  <TestRunHero :checks="heroChecks" :email="site.email" :github="site.github" />
 
-            <div class="hc-divider"/>
-            <div class="hc-stack">
-              <span v-for="s in coreStack" :key="s" class="hc-tag">{{ s }}</span>
-            </div>
+  <main id="main">
+    <section id="o-mnie" class="sec" aria-labelledby="o-mnie-h">
+      <div class="sec-in sec-split">
+        <h2 id="o-mnie-h" class="sec-title">O mnie</h2>
+        <div class="sec-body">
+          <div class="prose">
+            <p v-for="(para, i) in about" :key="i" :class="{ lead: i === 0 }">{{ para }}</p>
           </div>
-        </div>
-      </div>
-      <div class="hero-scroll" ref="heroScroll">
-        <span>scroll</span>
-        <span class="hs-line"/>
-      </div>
-    </section>
 
-    <section class="section" id="o-mnie">
-      <div class="section-wrap reveal-section">
-        <div class="sec-label">o mnie</div>
-        <div class="about-grid">
-          <div class="about-text">
-            <p>
-              Student 3. roku Akademii Śląskiej specjalizujący się w backendzie
-              (Spring Boot, REST API) oraz rozwiązaniach mobilnych (Kotlin, Flutter).
-            </p>
-            <p>
-              Posiadam zaplecze zawodowe zdobyte w Exorigo-UPOS i Fluor Corporation,
-              gdzie pracowałem z infrastrukturą IT oraz narzędziami inżynierskimi.
-            </p>
-            <p>
-              Obecnie moją główną pasją jest praktyczna integracja modeli sztucznej
-              inteligencji w aplikacjach.
-            </p>
-          </div>
-          <div class="about-skills">
-            <div v-for="cat in skills" :key="cat.name" class="sk-group">
-              <p class="sk-name">{{ cat.name }}</p>
-              <div class="sk-tags">
-                <span v-for="t in cat.tags" :key="t" class="sk-tag">{{ t }}</span>
-              </div>
+          <dl class="facts">
+            <div v-for="f in facts" :key="f.label">
+              <dt>{{ f.label }}</dt>
+              <dd>{{ f.value }}</dd>
             </div>
-          </div>
+          </dl>
+
+          <h3 class="sub">Czym pracuję</h3>
+          <dl class="skills">
+            <div v-for="g in skills" :key="g.name" class="skill-row">
+              <dt>{{ g.name }}</dt>
+              <dd>
+                <ul class="inline-list">
+                  <li v-for="item in g.items" :key="item">{{ item }}</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section class="section section-dim">
-      <div class="section-wrap reveal-section">
-        <div class="sec-label">doświadczenie i edukacja</div>
-        <div class="xp-list">
-          <div v-for="item in timeline" :key="item.title" class="xp-item reveal-item">
-            <div class="xp-meta">
-              <span class="xp-type" :class="item.type">{{ typeLabels[item.type] }}</span>
-              <span class="xp-period">{{ item.period }}</span>
+    <section id="doswiadczenie" class="sec" aria-labelledby="doswiadczenie-h">
+      <div class="sec-in sec-split">
+        <h2 id="doswiadczenie-h" class="sec-title">Doświadczenie</h2>
+        <ol class="sec-body xp">
+          <li v-for="item in timeline" :key="item.title" class="xp-item" :class="`xp-item--${item.type}`">
+            <div class="xp-when">
+              <time :datetime="item.start">{{ item.period }}</time>
+              <span class="xp-type">{{ typeLabels[item.type] }}</span>
             </div>
-            <div class="xp-body">
+            <div class="xp-what">
               <h3 class="xp-title">{{ item.title }}</h3>
               <p class="xp-org">{{ item.org }}</p>
               <p class="xp-desc">{{ item.desc }}</p>
+              <ul v-if="item.tools" class="inline-list xp-tools" aria-label="Narzędzia">
+                <li v-for="t in item.tools" :key="t">{{ t }}</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="projekty" class="sec" aria-labelledby="projekty-h">
+      <div class="sec-in">
+        <div class="sec-split">
+          <h2 id="projekty-h" class="sec-title">Projekty</h2>
+          <p class="sec-body sec-intro">
+            Cztery, które pokazałbym na rozmowie, a pod nimi cała reszta z GitHuba.
+            Przy każdym projekcie z testami automatycznymi piszę, ile ich jest i co sprawdzają.
+          </p>
+        </div>
+
+        <ul class="featured">
+          <li v-for="p in featured" :key="p.slug" class="feat">
+            <article :aria-labelledby="`p-${p.slug}`">
+              <p class="feat-lang">
+                <span class="dot" :style="{ background: langColor(p.lang) }" aria-hidden="true" />{{ p.lang }}
+              </p>
+              <h3 :id="`p-${p.slug}`" class="feat-title">{{ p.title }}</h3>
+              <p class="feat-summary">{{ p.summary }}</p>
+              <p class="feat-desc">{{ p.desc }}</p>
+              <p v-if="p.tests" class="feat-tests">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                <span><span class="sr-only">Testy: </span>{{ p.tests }}</span>
+              </p>
+              <ul class="inline-list feat-tech" aria-label="Technologie">
+                <li v-for="t in p.tech" :key="t">{{ t }}</li>
+              </ul>
+              <p class="feat-links">
+                <a :href="p.link" target="_blank" rel="noopener">Kod<span class="sr-only"> projektu {{ p.title }}</span></a>
+                <a v-if="p.live" :href="p.live" target="_blank" rel="noopener">Wersja na żywo<span class="sr-only"> {{ p.title }}</span></a>
+              </p>
+            </article>
+          </li>
+        </ul>
+
+        <div class="rest">
+          <div class="rest-head">
+            <h3 class="sub">Pozostałe projekty</h3>
+            <div class="filters" role="group" aria-label="Filtruj po języku">
+              <button
+                v-for="f in filters"
+                :key="f"
+                type="button"
+                class="chip"
+                :aria-pressed="activeFilter === f"
+                @click="activeFilter = f"
+              >{{ f }}</button>
             </div>
           </div>
+
+          <ul class="rest-list">
+            <li v-for="p in filteredRest" :key="p.slug" class="rest-item">
+              <a :href="p.link" target="_blank" rel="noopener" class="rest-link">
+                <span class="rest-title">{{ p.title }}</span>
+                <span class="rest-summary">{{ p.summary }}</span>
+                <span class="rest-meta">
+                  <span class="dot" :style="{ background: langColor(p.lang) }" aria-hidden="true" />{{ p.lang }}<template v-if="p.note">, {{ p.note }}</template>
+                </span>
+              </a>
+              <a v-if="p.live" :href="p.live" target="_blank" rel="noopener" class="rest-live">na żywo<span class="sr-only"> {{ p.title }}</span></a>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section" id="projekty">
-      <div class="section-wrap reveal-section">
-        <div class="sec-label">projekty</div>
-        <div class="proj-header">
-          <h2 class="proj-h2">GitHub</h2>
-          <div class="filter-row">
-            <button
-              v-for="f in filters"
-              :key="f"
-              class="f-btn"
-              :class="{ active: activeFilter === f }"
-              @click="activeFilter = f"
-            >{{ f }}</button>
+    <section id="kontakt" class="sec sec--contact" aria-labelledby="kontakt-h">
+      <div class="sec-in">
+        <h2 id="kontakt-h" class="sec-title">Kontakt</h2>
+        <p class="contact-lead">
+          Najszybciej odpowiadam na maila. Chętnie pogadam o pracy w testach, automatyzacji albo o projekcie, który trzeba sprawdzić, zanim pójdzie na produkcję.
+        </p>
+
+        <div class="mail-row">
+          <a :href="`mailto:${site.email}`" class="mail">{{ site.email }}</a>
+          <button type="button" class="btn" @click="copyEmail">{{ copied ? 'Skopiowano' : 'Kopiuj adres' }}</button>
+        </div>
+
+        <dl class="contact-list">
+          <div>
+            <dt>Telefon</dt>
+            <dd><a :href="site.phoneHref">{{ site.phone }}</a></dd>
           </div>
-        </div>
-        <div class="proj-grid">
-          <a
-            v-for="(p, i) in filteredProjects"
-            :key="p.title"
-            :href="p.link"
-            target="_blank"
-            rel="noreferrer"
-            class="proj-card reveal-item"
-            :class="{ 'proj-card--wide': i === 0 && activeFilter === filters[0] }"
-          >
-            <div class="pc-top">
-              <span class="pc-lang-dot" :style="{ background: langColor(p.lang) }"/>
-              <span class="pc-lang mono">{{ p.lang }}</span>
-            </div>
-            <h3 class="pc-title">{{ p.title }}</h3>
-            <p class="pc-desc">{{ p.desc }}</p>
-            <div class="pc-tags">
-              <span v-for="t in p.tech" :key="t" class="pc-tag">{{ t }}</span>
-            </div>
-            <span class="pc-arrow">↗</span>
-          </a>
-        </div>
+          <div>
+            <dt>LinkedIn</dt>
+            <dd><a :href="site.linkedin" target="_blank" rel="noopener me">{{ site.linkedinHandle }}</a></dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a :href="site.github" target="_blank" rel="noopener me">{{ site.githubHandle }}</a></dd>
+          </div>
+          <div>
+            <dt>Lokalizacja</dt>
+            <dd>{{ site.location }}</dd>
+          </div>
+        </dl>
       </div>
     </section>
+  </main>
 
-    <section class="section section-dim" id="kontakt">
-      <div class="section-wrap reveal-section">
-        <div class="sec-label">kontakt</div>
-        <div class="contact-wrap">
-          <div class="contact-left">
-            <h2 class="contact-h2">porozmawiajmy</h2>
-            <p class="contact-sub">
-              Najszybciej odpowiem na maila. Chętnie porozmawiam o pracy,
-              współpracy albo ciekawym projekcie.
-            </p>
-          </div>
-          <div class="contact-right">
-            <a href="mailto:lukijanicki11@gmail.com" class="clink clink--main">
-              <span class="clink-label">email</span>
-              <span class="clink-val">lukijanicki11@gmail.com</span>
-            </a>
-            <a href="tel:+48609533901" class="clink">
-              <span class="clink-label">telefon</span>
-              <span class="clink-val">+48 609 533 901</span>
-            </a>
-            <a href="https://github.com/Mafu2k" target="_blank" rel="noreferrer" class="clink">
-              <span class="clink-label">github</span>
-              <span class="clink-val">Mafu2k</span>
-            </a>
-            <a href="https://linkedin.com/in/łukasz-janicki-b8647b318" target="_blank" rel="noreferrer" class="clink">
-              <span class="clink-label">linkedin</span>
-              <span class="clink-val">łukasz-janicki-b8647b318</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div class="footer-wrap">
-        <span class="mono muted">© 2026 Łukasz Janicki</span>
-        <span class="footer-consent muted">
-          Zgoda na przetwarzanie danych osobowych dla celów rekrutacyjnych (RODO).
-        </span>
-      </div>
-    </footer>
-
-  </div>
+  <footer class="footer">
+    <div class="footer-in">
+      <p>© 2026 Łukasz Janicki. Kod strony jest na <a href="https://github.com/Mafu2k/portofliO" target="_blank" rel="noopener">GitHubie</a>.</p>
+      <p class="consent">
+        Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji
+        zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. (RODO).
+      </p>
+    </div>
+  </footer>
 </template>
 
-<script>
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { coreStack, skills, timeline, projects, langColors } from './data/profile'
-
-gsap.registerPlugin(ScrollTrigger)
+<script setup>
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import TestRunHero from './components/TestRunHero.vue'
+import { site, heroChecks, about, facts, skills, timeline, typeLabels, projects } from './data/profile'
 
 const ALL = 'Wszystkie'
-const DEFAULT_LANG_COLOR = '#4af0c4'
-const TYPE_LABELS = { work: 'praca', award: 'nagroda', edu: 'edu' }
 
-export default {
-  data() {
-    return {
-      mobileOpen: false,
-      activeFilter: ALL,
-      coreStack,
-      skills,
-      timeline,
-      projects,
-      typeLabels: TYPE_LABELS,
-    }
-  },
-
-  computed: {
-    filters() {
-      return [ALL, ...new Set(this.projects.map(p => p.lang))]
-    },
-    filteredProjects() {
-      if (this.activeFilter === ALL) return this.projects
-      return this.projects.filter(p => p.lang === this.activeFilter)
-    },
-  },
-
-  watch: {
-    activeFilter() {
-      this.$nextTick(() => ScrollTrigger.refresh())
-    },
-  },
-
-  mounted() {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    this.initNav(reduceMotion)
-    if (reduceMotion) return
-    this.initHero()
-    this.initScrollReveal()
-  },
-
-  beforeUnmount() {
-    ScrollTrigger.getAll().forEach(t => t.kill())
-  },
-
-  methods: {
-    langColor(lang) {
-      return langColors[lang] ?? DEFAULT_LANG_COLOR
-    },
-
-    initNav(reduceMotion) {
-      if (!reduceMotion) gsap.from(this.$refs.nav, {
-        y: -24,
-        opacity: 0,
-        duration: 0.7,
-        ease: 'power2.out',
-        delay: 0.1,
-      })
-
-      ScrollTrigger.create({
-        start: 'top -60',
-        onEnter: () => this.$refs.nav.classList.add('nav--scrolled'),
-        onLeaveBack: () => this.$refs.nav.classList.remove('nav--scrolled'),
-      })
-    },
-
-    initHero() {
-      const tl = gsap.timeline({ delay: 0.3 })
-
-      tl.from(this.$refs.kicker, {
-        opacity: 0,
-        y: 16,
-        duration: 0.55,
-        ease: 'power2.out',
-      })
-      .from([this.$refs.line1, this.$refs.line2], {
-        opacity: 0,
-        y: 40,
-        duration: 0.65,
-        ease: 'power3.out',
-        stagger: 0.12,
-      }, '-=0.25')
-      .from(this.$refs.heroBio, {
-        opacity: 0,
-        y: 20,
-        duration: 0.55,
-        ease: 'power2.out',
-      }, '-=0.3')
-      .from(this.$refs.heroBtns, {
-        opacity: 0,
-        y: 16,
-        duration: 0.5,
-        ease: 'power2.out',
-      }, '-=0.3')
-      .from(this.$refs.heroRight, {
-        opacity: 0,
-        x: 30,
-        duration: 0.7,
-        ease: 'power2.out',
-      }, '-=0.6')
-      .from(this.$refs.heroScroll, {
-        opacity: 0,
-        duration: 0.5,
-      }, '-=0.2')
-    },
-
-    initScrollReveal() {
-      this.$nextTick(() => {
-        gsap.utils.toArray('.reveal-section').forEach(el => {
-          const label = el.querySelector('.sec-label')
-          const rest = el.querySelectorAll(':scope > *:not(.sec-label)')
-
-          gsap.from(label, {
-            opacity: 0,
-            x: -20,
-            duration: 0.5,
-            ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 82%' },
-          })
-          gsap.from(rest, {
-            opacity: 0,
-            y: 28,
-            duration: 0.6,
-            ease: 'power2.out',
-            stagger: 0.08,
-            scrollTrigger: { trigger: el, start: 'top 78%' },
-          })
-        })
-
-        gsap.utils.toArray('.reveal-item').forEach(el => {
-          gsap.from(el, {
-            opacity: 0,
-            y: 24,
-            duration: 0.55,
-            ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 88%' },
-          })
-        })
-      })
-    },
-  },
+const LANG_COLORS = {
+  Java: '#f0a040',
+  Kotlin: '#a97bff',
+  'C#': '#b77ce0',
+  JavaScript: '#e8d44d',
+  TypeScript: '#5b9bf0',
+  Python: '#6aa6e0',
+  PHP: '#9aa0e0',
+  HTML: '#f0785a',
+  Figma: '#c08bff',
 }
+
+const sections = [
+  { id: 'o-mnie', label: 'O mnie' },
+  { id: 'doswiadczenie', label: 'Doświadczenie' },
+  { id: 'projekty', label: 'Projekty' },
+  { id: 'kontakt', label: 'Kontakt' },
+]
+
+const featured = projects.filter(p => p.featured)
+const rest = projects.filter(p => !p.featured)
+
+const activeFilter = ref(ALL)
+const filters = [ALL, ...new Set(rest.map(p => p.lang))]
+const filteredRest = computed(() =>
+  activeFilter.value === ALL ? rest : rest.filter(p => p.lang === activeFilter.value),
+)
+
+const langColor = lang => LANG_COLORS[lang] ?? 'var(--accent)'
+
+const menuOpen = ref(false)
+const scrolled = ref(false)
+const progress = ref(0)
+const active = ref('')
+const copied = ref(false)
+
+watch(menuOpen, open => {
+  if (typeof document !== 'undefined') document.body.style.overflow = open ? 'hidden' : ''
+})
+
+async function copyEmail() {
+  try {
+    await navigator.clipboard.writeText(site.email)
+    copied.value = true
+    setTimeout(() => { copied.value = false }, 2000)
+  } catch {
+    window.location.href = `mailto:${site.email}`
+  }
+}
+
+let frame = 0
+function onScroll() {
+  if (frame) return
+  frame = requestAnimationFrame(() => {
+    frame = 0
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    progress.value = max > 0 ? Math.min(1, window.scrollY / max) : 0
+    scrolled.value = window.scrollY > 24
+  })
+}
+
+let observer
+function onKey(e) {
+  if (e.key === 'Escape') menuOpen.value = false
+}
+
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll, { passive: true })
+  window.addEventListener('keydown', onKey)
+
+  observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(e => { if (e.isIntersecting) active.value = e.target.id })
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  )
+  sections.forEach(s => {
+    const el = document.getElementById(s.id)
+    if (el) observer.observe(el)
+  })
+
+  console.log(
+    '%c✓ Wszystkie testy zaliczone.%c\nSzukasz testera, który czyta też konsolę? ' + site.email,
+    'color:#4af0c4;font-weight:bold;font-size:14px',
+    'color:inherit',
+  )
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onScroll)
+  window.removeEventListener('keydown', onKey)
+  observer?.disconnect()
+})
 </script>
 
 <style scoped>
-.mono { font-family: var(--mono); }
-.muted { color: var(--muted); }
-.accent-text { color: var(--accent); }
-
-.nav {
+/* Górny pasek: nawigacja i postęp przewijania w formie paska testów. */
+.topbar {
   position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 99;
-  transition: background 0.35s, border-color 0.35s;
+  inset: 0 0 auto;
+  z-index: 100;
+  transition: background 0.3s, border-color 0.3s;
   border-bottom: 1px solid transparent;
 }
 
-.nav--scrolled {
-  background: rgba(13, 13, 13, 0.92);
+.topbar--solid,
+.topbar--open {
+  background: rgba(13, 13, 13, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-color: var(--border);
+  border-bottom-color: var(--line);
 }
 
-.nav-wrap {
-  max-width: 1060px;
+.topbar-in {
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  height: var(--header-h);
   margin: 0 auto;
-  padding: 0 24px;
-  height: 58px;
+  padding: 0 var(--gutter);
   display: flex;
   align-items: center;
-  gap: 32px;
-}
-
-.nav-name {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text);
-  letter-spacing: -0.02em;
-  margin-right: auto;
-}
-
-.nav-links {
-  display: flex;
-  gap: 24px;
-}
-
-.nav-links a {
-  font-size: 0.87rem;
-  color: var(--muted);
-  transition: color 0.2s;
-}
-
-.nav-links a:hover { color: var(--text); }
-
-.nav-burger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 4px;
-}
-
-.nav-burger span {
-  display: block;
-  width: 22px;
-  height: 1.5px;
-  background: var(--muted2);
-  border-radius: 1px;
-  transition: transform 0.2s, opacity 0.2s;
-}
-
-.nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-.nav-burger.open span:nth-child(2) { opacity: 0; }
-.nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-.nav-mobile {
-  max-height: 0;
-  overflow: hidden;
-  background: rgba(13, 13, 13, 0.98);
-  border-bottom: 1px solid transparent;
-  transition: max-height 0.3s ease, border-color 0.3s, padding 0.3s;
-  display: flex;
-  flex-direction: column;
-}
-
-.nav-mobile.open {
-  max-height: 220px;
-  border-color: var(--border);
-  padding: 8px 0;
-}
-
-.nav-mobile a {
-  padding: 12px 28px;
-  font-size: 0.95rem;
-  color: var(--muted2);
-  transition: color 0.2s;
-}
-
-.nav-mobile a:hover { color: var(--text); }
-
-.section-wrap {
-  max-width: 1060px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-.section {
-  padding: 96px 0;
-}
-
-.section-dim {
-  background: var(--bg2);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.sec-label {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  margin-bottom: 40px;
-}
-
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 80px 24px 60px;
-}
-
-.hero-wrap {
-  max-width: 1060px;
-  margin: 0 auto;
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: 60px;
-  align-items: center;
-}
-
-.hero-kicker {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--muted);
-  letter-spacing: 1.5px;
-  margin-bottom: 22px;
-}
-
-.hero-h1 {
-  display: flex;
-  flex-direction: column;
-  font-size: clamp(3.2rem, 8vw, 5.6rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
-  margin-bottom: 28px;
-  color: var(--text);
-}
-
-.accent-line {
-  color: var(--accent);
-}
-
-.hero-bio {
-  font-size: 1rem;
-  color: var(--muted2);
-  line-height: 1.75;
-  max-width: 480px;
-  margin-bottom: 36px;
-}
-
-.hero-btns {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.btn-fill {
-  background: var(--accent);
-  color: #0a0a0a;
-  font-size: 0.88rem;
-  font-weight: 600;
-  padding: 11px 26px;
-  border-radius: 6px;
-  transition: opacity 0.2s, transform 0.2s;
-}
-
-.btn-fill:hover {
-  opacity: 0.88;
-  transform: translateY(-1px);
-}
-
-.btn-line {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  border: 1px solid var(--border2);
-  color: var(--muted2);
-  font-size: 0.88rem;
-  font-weight: 500;
-  padding: 11px 22px;
-  border-radius: 6px;
-  transition: border-color 0.2s, color 0.2s;
-}
-
-.btn-line:hover {
-  border-color: #444;
-  color: var(--text);
-}
-
-.hero-card {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
-}
-
-.hc-row {
-  display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 2rem;
 }
 
-.hc-label {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-  letter-spacing: 0.5px;
-  flex-shrink: 0;
+.brand {
+  font-weight: 700;
+  font-stretch: 80%;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
 }
 
-.hc-val {
-  font-size: 0.85rem;
-  color: var(--muted2);
-  text-align: right;
-}
-
-.hc-divider {
-  height: 1px;
-  background: var(--border);
-  margin: 18px 0;
-}
-
-.hc-stack {
+.nav-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  list-style: none;
 }
 
-.hc-tag {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  background: #1a1a1a;
-  border: 1px solid var(--border2);
-  color: var(--muted2);
-  padding: 4px 10px;
-  border-radius: 4px;
+.nav-list a {
+  position: relative;
+  font-size: 0.9375rem;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  transition: color 0.2s;
 }
 
-.hero-scroll {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  max-width: 1060px;
-  margin: 48px auto 0;
-  padding: 0 24px;
+.nav-list a:hover,
+.nav-list a[aria-current] { color: var(--text); }
+
+.nav-list a[aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--accent);
 }
 
-.hero-scroll span:first-child {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--muted);
-  letter-spacing: 2px;
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
 }
 
-.hs-line {
-  display: block;
-  flex: 1;
-  max-width: 80px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--muted), transparent);
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
 }
 
-.about-grid {
+/* Sekcje */
+.sec {
+  padding: clamp(4.5rem, 11vw, 9rem) var(--gutter);
+  border-top: 1px solid var(--line);
+}
+
+.sec-in {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.sec-split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 2rem clamp(2rem, 5vw, 4rem);
   align-items: start;
 }
 
-.about-text p {
-  color: var(--muted2);
-  font-size: 0.97rem;
-  line-height: 1.8;
-  margin-bottom: 18px;
+.sec-title {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 700;
+  font-stretch: 78%;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
 
-.about-text p:last-child { margin-bottom: 0; }
-
-.sk-group {
-  margin-bottom: 22px;
+.sec-split > .sec-title {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
 }
 
-.sk-name {
-  font-family: var(--mono);
-  font-size: 0.72rem;
+.sub {
+  font-size: 1.375rem;
+  font-weight: 650;
+  font-stretch: 85%;
+  letter-spacing: -0.01em;
+}
+
+.prose {
+  max-width: 62ch;
+  display: grid;
+  gap: 1.15rem;
+  color: var(--text-2);
+}
+
+.prose .lead {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--text);
+  letter-spacing: -0.005em;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 2.75rem 0 3.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.facts > div {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt,
+.skills dt,
+.contact-list dt {
+  font-size: 0.875rem;
   color: var(--muted);
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
 }
 
-.sk-tags {
+.facts dd { font-size: 1.0625rem; }
+
+.skills { margin-top: 1.25rem; border-top: 1px solid var(--line); }
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.skill-row dt { padding-top: 0.15rem; }
+
+.inline-list {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 0.1rem 0;
 }
 
-.sk-tag {
-  font-size: 0.8rem;
-  color: var(--muted2);
-  background: #181818;
-  border: 1px solid var(--border);
-  padding: 4px 11px;
-  border-radius: 4px;
+.inline-list li:not(:last-child)::after {
+  content: ',';
+  margin-right: 0.4em;
+  color: var(--muted-2);
 }
 
-.xp-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
+/* Doświadczenie */
+.xp { list-style: none; border-top: 1px solid var(--line); }
 
 .xp-item {
   display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 24px;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--border);
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 1rem 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.xp-item:first-child {
-  border-top: 1px solid var(--border);
+.xp-when {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  font-size: 0.9375rem;
+  color: var(--text-2);
 }
 
-.xp-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 3px;
-}
+.xp-type { font-size: 0.875rem; color: var(--muted); }
 
-.xp-type {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  display: inline-block;
-  padding: 3px 9px;
-  border-radius: 3px;
-  width: fit-content;
-}
-
-.xp-type.work {
-  background: rgba(74, 240, 196, 0.08);
-  color: var(--accent);
-  border: 1px solid rgba(74, 240, 196, 0.2);
-}
-
-.xp-type.award {
-  background: rgba(240, 196, 74, 0.08);
-  color: #f0c44a;
-  border: 1px solid rgba(240, 196, 74, 0.2);
-}
-
-.xp-type.edu {
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--muted2);
-  border: 1px solid var(--border2);
-}
-
-.xp-period {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-  line-height: 1.4;
-}
+.xp-item--award .xp-type { color: var(--accent); }
 
 .xp-title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 4px;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 650;
+  font-stretch: 85%;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
-.xp-org {
-  font-size: 0.87rem;
-  color: var(--accent);
-  margin-bottom: 10px;
-}
+.xp-org { margin-top: 0.25rem; color: var(--accent-ink); }
 
 .xp-desc {
-  font-size: 0.88rem;
+  margin-top: 0.85rem;
+  max-width: 62ch;
+  color: var(--text-2);
+}
+
+.xp-tools {
+  margin-top: 0.85rem;
+  font-size: 0.9375rem;
   color: var(--muted);
-  line-height: 1.75;
 }
 
-.proj-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 28px;
-  flex-wrap: wrap;
+/* Projekty */
+.sec-intro {
+  max-width: 54ch;
+  color: var(--text-2);
+  font-size: 1.125rem;
+  padding-top: 0.5rem;
 }
 
-.proj-h2 {
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--text);
-  letter-spacing: -0.02em;
-}
-
-.filter-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.f-btn {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  background: none;
-  border: 1px solid var(--border2);
-  color: var(--muted);
-  padding: 5px 14px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: border-color 0.18s, color 0.18s, background 0.18s;
-  letter-spacing: 0.5px;
-}
-
-.f-btn:hover {
-  border-color: #444;
-  color: var(--muted2);
-}
-
-.f-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #0a0a0a;
-}
-
-.proj-grid {
+.featured {
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 5vw, 4rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
 }
 
-.proj-card {
-  position: relative;
-  background: var(--bg);
-  box-shadow: 0 0 0 1px var(--border);
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: background 0.2s;
+.feat {
+  padding: 2.25rem 0 2.75rem;
+  border-top: 1px solid var(--line-strong);
 }
 
-.proj-card--wide {
-  grid-column: span 2;
-}
+.feat article { display: grid; gap: 0.9rem; }
 
-.proj-card:hover {
-  background: var(--bg3);
-}
-
-.pc-top {
-  display: flex;
+.feat-lang,
+.rest-meta {
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
-.pc-lang-dot {
-  width: 10px;
-  height: 10px;
+.dot {
+  width: 0.55rem;
+  height: 0.55rem;
   border-radius: 50%;
   flex-shrink: 0;
 }
 
-.pc-lang {
-  font-size: 0.72rem;
-  color: var(--muted);
-  flex: 1;
+.feat-title {
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  font-weight: 720;
+  font-stretch: 76%;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
 
-.pc-date {
-  font-size: 0.68rem;
-  color: var(--muted);
+.feat-summary {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  max-width: 34ch;
 }
 
-.pc-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text);
-  letter-spacing: -0.01em;
+.feat-desc {
+  color: var(--text-2);
+  max-width: 60ch;
 }
 
-.pc-desc {
-  font-size: 0.82rem;
-  color: var(--muted);
-  line-height: 1.65;
-  flex: 1;
-}
-
-.pc-tags {
+.feat-tests {
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.pc-tag {
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.7rem 0.9rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
   font-family: var(--mono);
-  font-size: 0.66rem;
-  color: var(--muted);
-  background: #181818;
-  border: 1px solid var(--border);
-  padding: 2px 8px;
-  border-radius: 3px;
-}
-
-.pc-arrow {
-  position: absolute;
-  top: 16px;
-  right: 18px;
-  font-size: 1rem;
-  color: var(--muted);
-  opacity: 0;
-  transition: opacity 0.2s, transform 0.2s;
-}
-
-.proj-card:hover .pc-arrow {
-  opacity: 1;
-  transform: translate(2px, -2px);
-}
-
-.contact-wrap {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: start;
-}
-
-.contact-h2 {
-  font-size: 2rem;
-  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.5;
   color: var(--text);
-  letter-spacing: -0.04em;
-  margin-bottom: 12px;
 }
 
-.contact-sub {
-  font-size: 0.92rem;
-  color: var(--muted);
-  line-height: 1.7;
+.feat-tests svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.contact-right {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+.feat-tech { font-size: 0.9375rem; color: var(--muted); }
+
+.feat-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 0.25rem; }
+
+.feat-links a,
+.rest-live,
+.contact-list a,
+.footer a {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.2s, color 0.2s;
 }
 
-.clink {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border);
-  transition: background 0.15s;
-}
+.feat-links a { font-weight: 600; }
 
-.clink:first-child {
-  border-top: 1px solid var(--border);
-}
-
-.clink:hover .clink-val {
+.feat-links a:hover,
+.rest-live:hover,
+.contact-list a:hover,
+.footer a:hover {
+  text-decoration-color: var(--accent);
   color: var(--accent);
 }
 
-.clink--main .clink-val {
-  font-size: 0.95rem;
-  font-weight: 600;
-}
+.rest { margin-top: clamp(3.5rem, 7vw, 6rem); }
 
-.clink-label {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--muted);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  flex-shrink: 0;
-}
-
-.clink-val {
-  font-size: 0.88rem;
-  color: var(--muted2);
-  text-align: right;
-  transition: color 0.2s;
-  word-break: break-all;
-}
-
-.footer {
-  border-top: 1px solid var(--border);
-  padding: 24px 0;
-}
-
-.footer-wrap {
-  max-width: 1060px;
-  margin: 0 auto;
-  padding: 0 24px;
+.rest-head {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
   flex-wrap: wrap;
-  font-size: 0.78rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
 }
 
-.footer-consent {
-  font-family: var(--mono);
-  font-size: 0.68rem;
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.chip {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  font-size: 0.875rem;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.chip:hover { border-color: var(--text-2); color: var(--text); }
+
+.chip[aria-pressed='true'] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.rest-list { list-style: none; border-top: 1px solid var(--line); }
+
+.rest-item {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+.rest-link {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 2fr);
+  gap: 0.5rem 2rem;
+  align-items: baseline;
+  padding: 1.15rem 0.75rem 1.15rem 0;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.rest-link:hover { background: var(--bg-2); }
+.rest-link:hover .rest-title { color: var(--accent); }
+
+.rest-title {
+  font-size: 1.25rem;
+  font-weight: 650;
+  font-stretch: 85%;
+  letter-spacing: -0.01em;
+  transition: color 0.2s;
+}
+
+.rest-summary { color: var(--text-2); }
+
+.rest-live {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 1.15rem;
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+
+/* Kontakt */
+.sec--contact { padding-bottom: clamp(5rem, 12vw, 10rem); }
+
+.contact-lead {
+  max-width: 52ch;
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+  color: var(--text-2);
+}
+
+.mail-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.mail {
+  font-size: clamp(1.6rem, 6.2vw, 5.5rem);
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 3px no-repeat;
+  padding-bottom: 0.08em;
+  transition: background-size 0.35s ease, color 0.2s;
+}
+
+.mail:hover { background-size: 100% 3px; color: var(--accent); }
+
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.contact-list dd { margin-top: 0.25rem; overflow-wrap: anywhere; }
+
+/* Stopka */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem var(--gutter) 2.5rem;
+  font-size: 0.875rem;
   color: var(--muted);
-  max-width: 520px;
-  text-align: right;
 }
 
-@media (max-width: 860px) {
-  .hero-wrap {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .hero-right {
-    display: none;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-
-  .proj-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .proj-card--wide {
-    grid-column: span 2;
-  }
-
-  .contact-wrap {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
+.footer-in {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1rem 3rem;
 }
 
+.consent { font-size: 0.8125rem; line-height: 1.5; }
+
+/* Tablet */
+@media (max-width: 900px) {
+  .sec-split { grid-template-columns: 1fr; }
+  .sec-split > .sec-title { position: static; }
+  .featured { grid-template-columns: 1fr; }
+  .rest-link { grid-template-columns: minmax(0, 1fr) auto; }
+  .rest-summary { grid-column: 1 / -1; grid-row: 2; }
+  .rest-meta { grid-row: 1; grid-column: 2; }
+  .rest-live { position: static; display: inline-block; margin: -0.5rem 0 1.15rem; }
+  .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-in { grid-template-columns: 1fr; }
+}
+
+/* Telefon */
 @media (max-width: 640px) {
-  .nav-links { display: none; }
-  .nav-burger { display: flex; }
+  .nav-toggle { display: inline-block; }
 
-  .section { padding: 72px 0; }
-
-  .hero-h1 {
-    font-size: 3rem;
-  }
-
-  .proj-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .proj-card--wide {
-    grid-column: span 1;
-  }
-
-  .xp-item {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .footer-wrap {
+  .nav-list {
+    position: fixed;
+    inset: var(--header-h) 0 auto;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    gap: 0;
+    padding: 0.5rem var(--gutter) 1.5rem;
+    background: rgba(13, 13, 13, 0.97);
+    border-bottom: 1px solid var(--line);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
   }
 
-  .footer-consent {
-    text-align: left;
+  .topbar--open .nav-list {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
   }
+
+  .nav-list a {
+    display: block;
+    padding: 0.9rem 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-stretch: 80%;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-list a[aria-current]::after { display: none; }
+  .nav-list a[aria-current] { color: var(--accent); }
+
+  .facts { grid-template-columns: 1fr; }
+  .skill-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  .xp-item { grid-template-columns: 1fr; gap: 0.75rem; }
+  .xp-when { grid-auto-flow: column; justify-content: start; gap: 1rem; }
+  .contact-list { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-list, .mail, .topbar { transition: none; }
 }
 </style>
