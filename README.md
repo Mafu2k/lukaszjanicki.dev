@@ -11,31 +11,34 @@ Czasy przy testach nie są zmyślone. Strona mierzy, ile naprawdę trwała każd
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # wersja produkcyjna w dist/
-npm run preview  # podgląd buildu
+npm run dev        # http://localhost:3000
+npm run build      # wersja produkcyjna
+npm run lint
+npm run typecheck
 ```
 
 ## Jak to jest zbudowane
 
-Vue 3 i Vite, bez frameworka CSS i bez biblioteki do animacji. Fonty (Bricolage Grotesque
-i JetBrains Mono) są dołączone do buildu, więc strona nie odpytuje Google Fonts.
+Next.js 16 (App Router), React 19 i TypeScript, bez frameworka CSS i bez biblioteki do animacji.
+Fonty (Bricolage Grotesque i JetBrains Mono) ładuje `next/font`, więc są serwowane z tej samej
+domeny i z preloadem.
 
-- `src/data/profile.js` zawiera wszystkie treści: linie hero, opis, doświadczenie i projekty.
+- `data/profile.ts` zawiera wszystkie treści: linie hero, opis, doświadczenie i projekty.
   Żeby coś zmienić na stronie, zwykle wystarczy ten plik.
-- `src/components/TestRunHero.vue` to przebieg testów na górze strony.
-- `src/App.vue` to reszta strony: nawigacja, sekcje i filtr projektów.
+- `app/page.tsx` to cała strona jako komponent serwerowy. Trafia do statycznego HTML-a przy
+  buildzie, a statyczne sekcje nie dokładają ani bajtu JavaScriptu.
+- `components/` to cztery małe komponenty klienckie, jedyne, które potrzebują JS: przebieg
+  testów w hero (`TestRunHero`), górny pasek z postępem przewijania (`TopBar`), filtr projektów
+  (`OtherProjects`) i kopiowanie maila (`CopyEmail`).
 
 ### SEO
 
-`npm run build` robi dwa buildy. Drugi renderuje aplikację po stronie serwera, a
-`scripts/prerender.mjs` wkleja gotowy HTML do `dist/index.html`. Dzięki temu Google, LinkedIn
-i każdy podgląd linku widzą pełną treść bez uruchamiania JavaScriptu, a Vue w przeglądarce tylko
-ją przejmuje (hydracja).
+Strona jest w całości generowana statycznie (`○ Static` w wyniku `next build`), więc Google,
+LinkedIn i każdy podgląd linku dostają pełną treść bez uruchamiania JavaScriptu.
 
-W `index.html` są meta tagi Open Graph i Twitter, dane strukturalne schema.org (`ProfilePage`
-z `Person`) i adres kanoniczny. W `public/` leżą `robots.txt`, `sitemap.xml`, manifest, ikony
-i obrazek `og.png` do podglądu linku.
+Metadane są w `app/layout.tsx`: tytuł, opis, adres kanoniczny, Open Graph, Twitter i dane
+strukturalne schema.org (`ProfilePage` z `Person`). `app/robots.ts`, `app/sitemap.ts`
+i `app/manifest.ts` generują odpowiednie pliki. Obrazek do podglądu linku to `public/og.png`.
 
 ### Dostępność
 
@@ -44,8 +47,8 @@ włączone ograniczenie animacji, hero od razu pokazuje wynik zamiast odtwarzać
 
 ## Deploy
 
-Po każdym pushu na `main` workflow `.github/workflows/deploy.yml` buduje stronę i publikuje ją
-na gałęzi `gh-pages`, z której serwuje ją GitHub Pages pod domeną z `public/CNAME`.
+Strona stoi na Vercelu. Każdy push na `main` to nowa wersja produkcyjna, a każda inna gałąź
+dostaje własny podgląd pod osobnym adresem.
 
 ## Licencja
 

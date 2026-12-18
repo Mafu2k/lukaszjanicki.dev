@@ -1,5 +1,32 @@
-// Wszystkie treści strony. Szablon (App.vue i komponenty) tylko je wyświetla,
-// więc żeby coś zmienić na stronie, zwykle wystarczy edytować ten plik.
+// Wszystkie treści strony. Komponenty tylko je wyświetlają, więc żeby coś
+// zmienić na stronie, zwykle wystarczy edytować ten plik.
+
+export type EntryType = 'work' | 'award' | 'edu'
+
+export interface TimelineEntry {
+  type: EntryType
+  title: string
+  org: string
+  period: string
+  start: string
+  desc: string
+  tools?: string[]
+}
+
+export interface Project {
+  slug: string
+  title: string
+  featured?: boolean
+  lang: string
+  summary: string
+  desc?: string
+  tech: string[]
+  /** Co jest pokryte testami. Brak pola oznacza brak testów automatycznych. */
+  tests?: string
+  link: string
+  live?: string
+  note?: string
+}
 
 export const site = {
   url: 'https://lukaszjanicki.dev/',
@@ -13,11 +40,11 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/%C5%82ukasz-janicki-b8647b318',
   linkedinHandle: 'łukasz-janicki-b8647b318',
   location: 'Knurów, woj. śląskie',
-}
+} as const
 
 // Hero to przebieg testów: każda linia to jedna asercja, która po kolei
 // przechodzi na zielono. Pierwsza linia jest nagłówkiem h1 strony.
-export const heroChecks = [
+export const heroChecks: { id: string; text: string }[] = [
   { id: 'name', text: 'Łukasz Janicki' },
   { id: 'role', text: 'Tester automatyzujący w ING' },
   { id: 'stack', text: 'Java, JUnit, JMeter, CI/CD' },
@@ -47,7 +74,7 @@ export const skills = [
 ]
 
 // Prawdziwa sekwencja w czasie, od najnowszego.
-export const timeline = [
+export const timeline: TimelineEntry[] = [
   {
     type: 'work',
     title: 'Tester automatyzujący',
@@ -93,11 +120,11 @@ export const timeline = [
   },
 ]
 
-export const typeLabels = { work: 'Praca', award: 'Nagroda', edu: 'Studia' }
+export const typeLabels: Record<EntryType, string> = { work: 'Praca', award: 'Nagroda', edu: 'Studia' }
 
 // `tests` opisuje, co w projekcie jest przetestowane. Brak pola oznacza brak
 // testów automatycznych i strona pokazuje to wprost.
-export const projects = [
+export const projects: Project[] = [
   {
     slug: 'lingua',
     title: 'Lingua',
