@@ -257,7 +257,7 @@ const pl: Content = {
   about: {
     title: 'O mnie',
     paragraphs: [
-      'Testuję, automatyzuję i wdrażam. Na stażu w ING Banku Śląskim pisałem testy automatyczne aplikacji i API dla systemów kart i płatności. Testy uruchamiały się w pipeline’ach Azure DevOps przed każdym wdrożeniem, a gdy któryś nie przechodził, ustalałem z developerami, czy błąd jest w kodzie, czy w teście.',
+      'Testuję, automatyzuję i wdrażam. Na stażu w ING Banku Śląskim testowałem aplikacje i API systemów kart i płatności: pisałem do nich testy automatyczne w Javie. Testy uruchamiały się w pipeline’ach Azure DevOps przed każdym wdrożeniem, a gdy któryś nie przechodził, ustalałem z developerami, czy błąd jest w kodzie, czy w teście.',
       'Wcześniej przez rok pracowałem jako projektant w Fluor Corporation. W Navisworks wyszukiwałem kolizje między branżami, zanim dokumentacja trafiła na budowę. To również było testowanie, tylko zamiast kodu sprawdzałem instalacje przemysłowe.',
       'Poza pracą rozwijam własne projekty: backend w Spring Boot, aplikacje na Androida w Kotlinie, kontenery w Dockerze i pipeline’y CI. W lutym 2027 bronię pracy inżynierskiej z informatyki na Akademii Śląskiej w Katowicach, a od marca zaczynam tam studia magisterskie.',
     ],
@@ -346,7 +346,7 @@ const pl: Content = {
         title: 'Młodszy tester automatyzujący (staż)',
         short: 'staż w ING',
         org: 'ING Bank Śląski, Tribe Karty, Płatności i Obsługa Gotówki, Katowice',
-        desc: 'Pisałem i utrzymywałem testy automatyczne aplikacji i API w Javie (JUnit). Przygotowywałem testy wydajnościowe w JMeterze i testy komunikatów ISO 8583 w jPOS. Testy uruchamiałem w pipeline’ach CI/CD w Azure DevOps, analizowałem wyniki i zgłaszałem defekty zespołom developerskim.',
+        desc: 'Testowałem aplikacje i API: pisałem i utrzymywałem testy automatyczne w Javie (JUnit). Przygotowywałem testy wydajnościowe w JMeterze i testy komunikatów ISO 8583 w jPOS. Testy uruchamiałem w pipeline’ach CI/CD w Azure DevOps, analizowałem wyniki i zgłaszałem defekty zespołom developerskim.',
         tools: ['Java', 'JUnit', 'JMeter', 'jPOS', 'ISO 8583', 'Azure DevOps'],
       },
       {
@@ -539,7 +539,7 @@ const en: Content = {
   about: {
     title: 'About',
     paragraphs: [
-      'I test, automate and deploy. During my internship at ING Bank Śląski I wrote automated tests for applications and APIs in card and payment systems. The tests ran in Azure DevOps pipelines before every release, and when one failed, I worked out with the developers whether the bug was in the code or in the test.',
+      'I test, automate and deploy. During my internship at ING Bank Śląski I tested applications and APIs in card and payment systems, writing automated tests for them in Java. The tests ran in Azure DevOps pipelines before every release, and when one failed, I worked out with the developers whether the bug was in the code or in the test.',
       'Before that I spent a year as a design engineer at Fluor Corporation. In Navisworks I looked for clashes between disciplines before the documentation went to the construction site. That was testing too, only I checked industrial installations instead of code.',
       'Outside work I build my own projects: Spring Boot backends, Android apps in Kotlin, Docker containers and CI pipelines. I defend my engineering thesis in computer science at Akademia Śląska in Katowice in February 2027 and start my master’s degree there in March.',
     ],
@@ -628,7 +628,7 @@ const en: Content = {
         title: 'Junior QA Automation Engineer (internship)',
         short: 'ING internship',
         org: 'ING Bank Śląski, Cards, Payments and Cash Handling tribe, Katowice',
-        desc: 'Wrote and maintained automated tests for applications and APIs in Java (JUnit). Built performance tests in JMeter and ISO 8583 message tests in jPOS. Ran the tests in CI/CD pipelines in Azure DevOps, analysed the results and reported defects to development teams.',
+        desc: 'Tested applications and APIs: wrote and maintained automated tests in Java (JUnit). Built performance tests in JMeter and ISO 8583 message tests in jPOS. Ran the tests in CI/CD pipelines in Azure DevOps, analysed the results and reported defects to development teams.',
         tools: ['Java', 'JUnit', 'JMeter', 'jPOS', 'ISO 8583', 'Azure DevOps'],
       },
       {
