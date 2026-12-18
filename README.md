@@ -25,7 +25,7 @@ Strona działa wtedy pod `http://localhost:3000`. Pozostałe skrypty:
 | --- | --- |
 | `npm run build` | build produkcyjny, wszystkie strony generowane statycznie |
 | `npm run lint` | ESLint z konfiguracją Next.js |
-| `npm run typecheck` | TypeScript bez emisji plików |
+| `npm run typecheck` | generuje typy Next.js i sprawdza TypeScript |
 | `npm test` | testy jednostkowe funkcji oceniających (`node:test`) |
 | `npm run test:e2e` | Playwright na buildzie produkcyjnym, desktop i telefon |
 | `npm run check` | wszystko powyżej po kolei |
