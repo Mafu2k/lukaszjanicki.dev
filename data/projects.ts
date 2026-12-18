@@ -49,7 +49,7 @@ export const projects: Project[] = [
     featured: true,
     lang: 'TypeScript',
     tech: ['Next.js', 'React', 'TypeScript', 'Playwright', 'axe-core', 'Semgrep', 'npm audit', 'GitHub Actions', 'Vercel'],
-    link: 'https://github.com/Mafu2k/portofliO',
+    link: 'https://github.com/Mafu2k/lukaszjanicki.dev',
     live: 'https://lukaszjanicki.dev',
     summary: {
       pl: 'Ta strona. Statyczny Next.js z pipeline’em, który pilnuje jakości i bezpieczeństwa przed każdym wdrożeniem.',
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     featured: true,
     lang: 'Java',
     tech: ['Java', 'Spring Boot', 'REST API', 'JPA', 'H2', 'JUnit'],
-    link: 'https://github.com/Mafu2k/SZA---helpdesk--v.0.0.1',
+    link: 'https://github.com/Mafu2k/sza-helpdesk',
     summary: {
       pl: 'REST API systemu zgłoszeń serwisowych ze statusami, priorytetami i walidacją przejść.',
       en: 'A REST API for service tickets with statuses, priorities and validated transitions.',
@@ -188,7 +188,7 @@ export const projects: Project[] = [
     title: 'Finanse Domowe',
     lang: 'Kotlin',
     tech: ['Kotlin', 'Jetpack Compose', 'Room', 'WorkManager', 'Retrofit'],
-    link: 'https://github.com/Mafu2k/Finanse-Domowe-Android',
+    link: 'https://github.com/Mafu2k/finanse-domowe',
     summary: {
       pl: 'Budżet domowy na Androida: konta, cele, płatności cykliczne księgowane w tle, wykresy i kursy walut z API NBP.',
       en: 'A household budget for Android: accounts, goals, recurring payments booked in the background, charts and exchange rates from the NBP API.',
@@ -199,7 +199,7 @@ export const projects: Project[] = [
     title: 'Dziennik podróży',
     lang: 'PHP',
     tech: ['PHP', 'Yii 2', 'SQLite', 'REST API'],
-    link: 'https://github.com/Mafu2k/php---dziennik-podrozy',
+    link: 'https://github.com/Mafu2k/dziennik-podrozy',
     summary: {
       pl: 'Aplikacja w Yii 2 do zapisywania podróży: CRUD, własny walidator dat, logowanie, migracje i REST API w JSON i XML.',
       en: 'A Yii 2 app for logging trips: CRUD, a custom date validator, login, migrations and a REST API in JSON and XML.',
@@ -222,7 +222,7 @@ export const projects: Project[] = [
     title: 'Wolowsky',
     lang: 'HTML',
     tech: ['HTML', 'Tailwind', 'GSAP'],
-    link: 'https://github.com/Mafu2k/WoloPIPE',
+    link: 'https://github.com/Mafu2k/wolowsky',
     summary: {
       pl: 'Dwujęzyczna strona biura projektowego, które projektuje rurociągi przemysłowe.',
       en: 'A bilingual website for an engineering office that designs industrial piping.',
@@ -233,7 +233,7 @@ export const projects: Project[] = [
     title: 'FoodPanda Analytics',
     lang: 'Python',
     tech: ['Python', 'Flask', 'React', 'MySQL', 'SQL'],
-    link: 'https://github.com/Mafu2k/foodpanda-analytics-system',
+    link: 'https://github.com/Mafu2k/foodpanda-analytics',
     summary: {
       pl: 'Dashboard zamówień: kilkanaście zestawień SQL udostępnionych przez API we Flasku i pokazanych w Reakcie.',
       en: 'An orders dashboard: over a dozen SQL reports served by a Flask API and shown in React.',
@@ -244,7 +244,7 @@ export const projects: Project[] = [
     title: 'Contact Manager',
     lang: 'JavaScript',
     tech: ['JavaScript', 'Webpack'],
-    link: 'https://github.com/Mafu2k/Contact-Manager',
+    link: 'https://github.com/Mafu2k/contact-manager',
     summary: {
       pl: 'Książka adresowa w czystym JavaScripcie: ulubione, szkic formularza i kopia listy w localStorage na wypadek awarii API.',
       en: 'An address book in plain JavaScript: favourites, form drafts and a localStorage copy of the list in case the API fails.',
@@ -255,7 +255,7 @@ export const projects: Project[] = [
     title: 'Portfolio Mobile',
     lang: 'TypeScript',
     tech: ['React Native', 'Expo', 'TypeScript'],
-    link: 'https://github.com/Mafu2k/portfolio-IOS',
+    link: 'https://github.com/Mafu2k/portfolio-mobile',
     summary: {
       pl: 'Aplikacja mobilna z profilem i listą projektów, z edycją w aplikacji i zapisem w AsyncStorage.',
       en: 'A mobile app with a profile and a project list, editable in the app and saved to AsyncStorage.',
@@ -289,8 +289,8 @@ export const projects: Project[] = [
     title: 'Atelier Lorem',
     lang: 'TypeScript',
     tech: ['React', 'TypeScript', 'GSAP', 'Lenis', 'GitHub Actions'],
-    link: 'https://github.com/Mafu2k/portfolio-v1.0.0.1',
-    live: 'https://mafu2k.github.io/portfolio-v1.0.0.1/',
+    link: 'https://github.com/Mafu2k/atelier-lorem',
+    live: 'https://mafu2k.github.io/atelier-lorem/',
     summary: {
       pl: 'Strona fikcyjnego studia architektury. Ćwiczenie z animacji, przejść między podstronami i obsługi prefers-reduced-motion.',
       en: 'A site for a fictional architecture studio. An exercise in animation, page transitions and prefers-reduced-motion.',
@@ -301,7 +301,7 @@ export const projects: Project[] = [
     title: 'Streakify',
     lang: 'Figma',
     tech: ['Figma'],
-    link: 'https://github.com/Mafu2k/Streakify---IOS',
+    link: 'https://github.com/Mafu2k/streakify',
     summary: {
       pl: 'Projekt interfejsu aplikacji na iOS do budowania nawyków: serie, statystyki i ranking ze znajomymi.',
       en: 'A UI design for an iOS habit tracker: streaks, statistics and a leaderboard with friends.',

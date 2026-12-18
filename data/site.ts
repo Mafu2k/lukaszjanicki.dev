@@ -15,7 +15,7 @@ export const site = {
   phoneHref: 'tel:+48609533901',
   github: 'https://github.com/Mafu2k',
   githubHandle: 'Mafu2k',
-  repo: 'https://github.com/Mafu2k/portofliO',
+  repo: 'https://github.com/Mafu2k/lukaszjanicki.dev',
   linkedin: 'https://www.linkedin.com/in/%C5%82ukasz-janicki-b8647b318',
   linkedinHandle: 'łukasz-janicki-b8647b318',
 } as const

@@ -5,7 +5,7 @@ const sha = process.env.VERCEL_GIT_COMMIT_SHA ?? ''
 
 export const build = {
   sha: sha.slice(0, 7),
-  commitUrl: sha ? `https://github.com/${process.env.VERCEL_GIT_REPO_OWNER ?? 'Mafu2k'}/${process.env.VERCEL_GIT_REPO_SLUG ?? 'portofliO'}/commit/${sha}` : null,
+  commitUrl: sha ? `https://github.com/${process.env.VERCEL_GIT_REPO_OWNER ?? 'Mafu2k'}/${process.env.VERCEL_GIT_REPO_SLUG ?? 'lukaszjanicki.dev'}/commit/${sha}` : null,
   date: new Date(),
 }
 
